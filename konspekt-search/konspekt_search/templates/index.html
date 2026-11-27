@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kspt-search — поиск по рукописным конспектам</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>kspt-search</h1>
+        <div class="subtitle">Поиск по фотографиям рукописных конспектов</div>
+      </div>
+      <div class="header-controls">
+        <div class="provider-switch" id="provider-switch" title="Переключение движка распознавания">
+          <button type="button" data-provider="api" id="btn-provider-api">API</button>
+          <button type="button" data-provider="local" id="btn-provider-local">Локальная</button>
+        </div>
+        <div id="health-badge" class="badge">Проверка системы...</div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="panel-title">Добавить страницу тетради</div>
+      <form id="upload-form" class="row">
+        <input type="number" id="page-number" min="1" required placeholder="№ стр." title="Номер страницы в тетради">
+        <input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp" required>
+        <button type="submit" id="upload-btn">Загрузить</button>
+      </form>
+      <div id="upload-status" class="status-msg"></div>
+    </section>
+
+    <section class="panel">
+      <form id="search-form" class="row">
+        <input type="search" id="search-input" placeholder="Поиск по теме, теореме, формуле (o(dz), z^n) или описанию...">
+        <button type="submit">Найти</button>
+        <button type="button" id="reset-btn" class="secondary">Сбросить</button>
+      </form>
+      <div class="filter-bar" id="tag-filters">
+        <span class="filter-label">Конструкции:</span>
+        <button type="button" class="chip active" data-tag="">Все</button>
+        <button type="button" class="chip" data-tag="определение">Определения</button>
+        <button type="button" class="chip" data-tag="теорема">Теоремы</button>
+        <button type="button" class="chip" data-tag="доказательство">Доказательства</button>
+        <button type="button" class="chip" data-tag="график|схема">Графики и схемы</button>
+        <button type="button" class="chip" data-tag="пример решения">Примеры</button>
+      </div>
+    </section>
+
+    <div id="suggestion-banner" class="suggestion-banner"></div>
+
+    <div class="meta-bar">
+      <span id="results-meta">Загрузка...</span>
+    </div>
+
+    <main id="results-container"></main>
+
+    <nav id="pagination" class="pagination" style="display: none;">
+      <button type="button" id="prev-btn" class="secondary">← Назад</button>
+      <span id="page-indicator"></span>
+      <button type="button" id="next-btn" class="secondary">Вперёд →</button>
+    </nav>
+  </div>
+
+  <div id="page-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-nav">
+          <button type="button" id="modal-prev-page" class="secondary btn-sm">← Предыдущая</button>
+          <strong id="modal-page-title">Стр. —</strong>
+          <button type="button" id="modal-next-page" class="secondary btn-sm">Следующая →</button>
+          <span id="modal-notice" class="modal-notice"></span>
+        </div>
+        <div class="modal-nav">
+          <a id="modal-raw-link" href="#" target="_blank" rel="noopener" class="btn-link">Открыть оригинал ↗</a>
+          <button type="button" id="modal-close" class="secondary btn-sm">Закрыть (Esc)</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-image-wrap">
+          <img id="modal-img" src="" alt="">
+        </div>
+        <div class="modal-info">
+          <h2 id="modal-topic" class="card-topic"></h2>
+          <div id="modal-headings" class="card-headings"></div>
+          <div id="modal-terms" class="terms"></div>
+          <p id="modal-desc" class="card-desc"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
